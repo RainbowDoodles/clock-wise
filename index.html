@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClockWise ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --r: #ff6b9d;
+  --o: #ffb347;
+  --y: #ffe066;
+  --g: #6bffb8;
+  --b: #6bb8ff;
+  --p: #c06bff;
+  --pk: #ffaed6;
+  --bg: #fff5fb;
+  --card: #fffafd;
+  --border: #ffd6ee;
+  --text: #5a3060;
+  --muted: #c49abf;
+  --shadow: rgba(255,130,200,0.18);
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,107,157,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(107,184,255,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(192,107,255,0.05) 0%, transparent 70%);
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+  opacity: 0.5;
+  z-index: 0;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+header {
+  text-align: center;
+  padding: 28px 20px 4px;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.6rem;
+  background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--p));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbowShift 4s linear infinite;
+  background-size: 300% 100%;
+  filter: drop-shadow(0 2px 8px rgba(255,107,157,0.3));
+}
+
+@keyframes rainbowShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+header .tagline {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0 0;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 5px;
+  box-shadow: 0 4px 20px var(--shadow);
+  position: relative;
+  z-index: 1;
+}
+
+nav button {
+  background: none;
+  border: none;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 9px 22px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+  letter-spacing: 0.04em;
+}
+
+nav button.active {
+  background: linear-gradient(135deg, var(--r), var(--p));
+  color: white;
+  box-shadow: 0 4px 14px rgba(255,107,157,0.4);
+  transform: scale(1.05);
+}
+
+nav button:not(.active):hover { color: var(--r); transform: scale(1.03); }
+
+main {
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 20px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.kawaii-card {
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 32px;
+  padding: 30px 24px;
+  width: 100%;
+  box-shadow: 0 8px 32px var(--shadow), 0 2px 0 white inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kawaii-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--p), var(--r));
+  background-size: 200% 100%;
+  animation: rainbowShift 3s linear infinite;
+  border-radius: 32px 32px 0 0;
+}
+
+.analog-wrap {
+  width: 240px; height: 240px;
+  position: relative;
+}
+.analog-wrap svg { width: 100%; height: 100%; }
+
+.hand-h { stroke: var(--r); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 2px 4px rgba(255,107,157,0.4)); }
+.hand-m { stroke: var(--b); stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 2px 4px rgba(107,184,255,0.4)); }
+.hand-s { stroke: var(--g); stroke-width: 2.5; stroke-linecap: round; }
+.center-outer { fill: var(--p); }
+.center-inner { fill: white; }
+
+.digital-time {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--r), var(--p));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.date-str {
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--p));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% 100%;
+  animation: rainbowShift 5s linear infinite;
+}
+
+.display-ring {
+  width: 220px; height: 220px;
+  position: relative;
+}
+.display-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.ring-bg { fill: none; stroke: #ffe8f5; stroke-width: 10; }
+.ring-prog {
+  fill: none; stroke-width: 10; stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.ring-prog.timer    { stroke: url(#timerGrad); }
+.ring-prog.stopwatch { stroke: url(#swGrad); }
+
+.ring-inner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+}
+
+.ring-time {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--r), var(--p));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.ring-ms {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.timer-inputs { display: flex; align-items: center; gap: 6px; }
+
+.t-input-group { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+.t-input-group label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.t-input-group input {
+  width: 60px;
+  background: #fff0fa;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 8px 4px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.t-input-group input:focus {
+  border-color: var(--r);
+  box-shadow: 0 0 0 3px rgba(255,107,157,0.15);
+}
+
+.t-sep {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  color: var(--pk);
+  margin-top: 12px;
+}
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.btn {
+  border: none;
+  border-radius: 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 11px 28px;
+  transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+}
+
+.btn:hover { transform: scale(1.07) translateY(-2px); }
+.btn:active { transform: scale(0.96); }
+
+.btn-rainbow {
+  background: linear-gradient(135deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--p));
+  background-size: 200% 200%;
+  color: white;
+  box-shadow: 0 4px 18px rgba(255,107,157,0.35);
+  animation: rainbowShift 3s linear infinite;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #ff6b9d, #ff9ed2);
+  color: white;
+  box-shadow: 0 4px 14px rgba(255,107,157,0.35);
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #6bb8ff, #a8d8ff);
+  color: white;
+  box-shadow: 0 4px 14px rgba(107,184,255,0.35);
+}
+
+.btn-ghost {
+  background: white;
+  color: var(--muted);
+  border: 2px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--pk); color: var(--r); }
+
+.laps-container {
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.laps-container::-webkit-scrollbar { width: 4px; }
+.laps-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: #fff0fa;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.8rem;
+  animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lap-num { color: var(--muted); font-size: 0.7rem; font-weight: 800; }
+.lap-time { font-family: 'Fredoka One', cursive; color: var(--r); }
+.lap-split { font-family: 'Fredoka One', cursive; color: var(--b); font-size: 0.8rem; }
+
+.deco {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0.45;
+  animation: wiggle 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes wiggle {
+  0%,100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(8deg) scale(1.12); }
+}
+
+@keyframes flashRainbow {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+.flash { animation: flashRainbow 0.6s linear infinite; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♡ ClockWise ♡</h1>
+  <div class="tagline">✨ cute time tools for you ✨</div>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('clock')">🕐 Clock</button>
+  <button onclick="switchTab('timer')">⏲️ Timer</button>
+  <button onclick="switchTab('stopwatch')">⏱️ Watch</button>
+</nav>
+
+<main>
+
+  <!-- CLOCK -->
+  <div id="tab-clock" class="kawaii-card">
+    <div class="deco" style="top:14px;right:20px;animation-delay:0s">🌸</div>
+    <div class="deco" style="top:14px;left:20px;animation-delay:1s">⭐</div>
+    <div class="deco" style="bottom:14px;right:24px;animation-delay:2s">🍬</div>
+    <div class="deco" style="bottom:14px;left:24px;animation-delay:1.5s">🌈</div>
+
+    <div class="analog-wrap">
+      <svg viewBox="0 0 200 200" id="clock-svg">
+        <defs>
+          <radialGradient id="faceBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8fd"/>
+            <stop offset="100%" stop-color="#ffe8f8"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#faceBg)" stroke="#ffd6ee" stroke-width="3"/>
+        <g id="hour-dots"></g>
+        <g id="ticks"></g>
+        <line id="hand-h" class="hand-h" x1="100" y1="100" x2="100" y2="52"/>
+        <line id="hand-m" class="hand-m" x1="100" y1="100" x2="100" y2="36"/>
+        <line id="hand-s" class="hand-s" x1="100" y1="114" x2="100" y2="30"/>
+        <circle class="center-outer" cx="100" cy="100" r="8"/>
+        <circle class="center-inner" cx="100" cy="100" r="4"/>
+      </svg>
+    </div>
+
+    <div class="digital-time" id="dig-time">00:00:00</div>
+    <div class="date-str" id="date-str">Loading…</div>
+  </div>
+
+  <!-- TIMER -->
+  <div id="tab-timer" class="kawaii-card hidden" id="timer-card">
+    <div class="deco" style="top:14px;right:18px;animation-delay:0.5s">🎀</div>
+    <div class="deco" style="bottom:12px;left:18px;animation-delay:1.5s">💖</div>
+    <div class="deco" style="top:14px;left:18px;animation-delay:0.8s">🍭</div>
+
+    <div class="display-ring" id="timer-ring-wrap">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b9d"/>
+            <stop offset="50%" stop-color="#ffb347"/>
+            <stop offset="100%" stop-color="#c06bff"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="84"/>
+        <circle class="ring-prog timer" id="timer-ring" cx="100" cy="100" r="84"
+          stroke-dasharray="528" stroke-dashoffset="0"/>
+      </svg>
+      <div class="ring-inner">
+        <div class="ring-time" id="timer-display">00:00</div>
+      </div>
+    </div>
+
+    <div class="timer-inputs" id="timer-inputs">
+      <div class="t-input-group">
+        <label>Hours</label>
+        <input type="number" id="t-hours" min="0" max="99" value="0">
+      </div>
+      <div class="t-sep">:</div>
+      <div class="t-input-group">
+        <label>Mins</label>
+        <input type="number" id="t-mins" min="0" max="59" value="5">
+      </div>
+      <div class="t-sep">:</div>
+      <div class="t-input-group">
+        <label>Secs</label>
+        <input type="number" id="t-secs" min="0" max="59" value="0">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-rainbow" id="timer-start-btn" onclick="timerStartStop()">▶ Start</button>
+      <button class="btn btn-ghost" onclick="timerReset()">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- STOPWATCH -->
+  <div id="tab-stopwatch" class="kawaii-card hidden">
+    <div class="deco" style="top:14px;right:18px;animation-delay:0.3s">🦋</div>
+    <div class="deco" style="bottom:12px;right:18px;animation-delay:1.8s">💫</div>
+    <div class="deco" style="top:14px;left:18px;animation-delay:1.1s">🌟</div>
+
+    <div class="display-ring">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="swGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6bffb8"/>
+            <stop offset="50%" stop-color="#6bb8ff"/>
+            <stop offset="100%" stop-color="#c06bff"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="84"/>
+        <circle class="ring-prog stopwatch" id="sw-ring" cx="100" cy="100" r="84"
+          stroke-dasharray="528" stroke-dashoffset="528"/>
+      </svg>
+      <div class="ring-inner">
+        <div class="ring-time" id="sw-display">00:00</div>
+        <div class="ring-ms" id="sw-ms">.00</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-pink" id="sw-start-btn" onclick="swStartStop()">▶ Start</button>
+      <button class="btn btn-blue" id="sw-lap-btn" onclick="swLap()" disabled>🏁 Lap</button>
+      <button class="btn btn-ghost" onclick="swReset()">↺ Reset</button>
+    </div>
+
+    <div class="laps-container" id="laps-list"></div>
+  </div>
+
+</main>
+
+<script>
+// Sparkles
+const emojis = ['✨','⭐','🌟','💖','🌈','🍬','🎀','💫','🦋','🌸','🍭','💝','🎵','🍡'];
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (9 + Math.random() * 14) + 's';
+  s.style.animationDelay = (-Math.random() * 22) + 's';
+  s.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
+  document.body.appendChild(s);
+}
+
+// TABS
+function switchTab(tab) {
+  ['clock','timer','stopwatch'].forEach(t =>
+    document.getElementById('tab-'+t).classList.toggle('hidden', t !== tab));
+  document.querySelectorAll('nav button').forEach((b,i) =>
+    b.classList.toggle('active', ['clock','timer','stopwatch'][i] === tab));
+}
+
+// CLOCK
+const hourColors = ['#ff6b9d','#ff8c47','#ffdb47','#a8e047','#47d6a8','#47a8ff','#6b6bff','#c06bff','#ff6bdc','#ff6b9d','#ffb347','#6bffb8'];
+
+function genClockDecorations() {
+  const ticks = document.getElementById('ticks');
+  const dots  = document.getElementById('hour-dots');
+  for (let i = 0; i < 12; i++) {
+    const angle = (i/12)*2*Math.PI - Math.PI/2;
+    const cx = 100 + 80*Math.cos(angle), cy = 100 + 80*Math.sin(angle);
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',cx); c.setAttribute('cy',cy);
+    c.setAttribute('r', 5); c.setAttribute('fill', hourColors[i]);
+    c.setAttribute('opacity','0.9');
+    dots.appendChild(c);
+  }
+  for (let i = 0; i < 60; i++) {
+    if (i%5===0) continue;
+    const angle = (i/60)*2*Math.PI - Math.PI/2;
+    const r1=87, r2=91;
+    const x1=100+r1*Math.cos(angle), y1=100+r1*Math.sin(angle);
+    const x2=100+r2*Math.cos(angle), y2=100+r2*Math.sin(angle);
+    const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+    l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+    l.setAttribute('stroke','#ffd6ee'); l.setAttribute('stroke-width','1.2');
+    ticks.appendChild(l);
+  }
+}
+
+function rotateHand(id, deg) {
+  const el = document.getElementById(id);
+  const rad = (deg - 90) * Math.PI / 180;
+  const cfg = { 'hand-h':{r1:16,r2:50}, 'hand-m':{r1:16,r2:65}, 'hand-s':{r1:-12,r2:68} }[id];
+  el.setAttribute('x1', 100 + cfg.r1 * Math.cos(rad + Math.PI));
+  el.setAttribute('y1', 100 + cfg.r1 * Math.sin(rad + Math.PI));
+  el.setAttribute('x2', 100 + cfg.r2 * Math.cos(rad));
+  el.setAttribute('y2', 100 + cfg.r2 * Math.sin(rad));
+}
+
+const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function updateClock() {
+  const now = new Date();
+  const h=now.getHours(), m=now.getMinutes(), s=now.getSeconds(), ms=now.getMilliseconds();
+  rotateHand('hand-h', ((h%12)/12)*360 + (m/60)*30);
+  rotateHand('hand-m', (m/60)*360 + (s/60)*6);
+  rotateHand('hand-s', (s/60)*360 + (ms/1000)*6);
+  const p = n => String(n).padStart(2,'0');
+  document.getElementById('dig-time').textContent = `${p(h)}:${p(m)}:${p(s)}`;
+  document.getElementById('date-str').textContent = `${DAYS[now.getDay()]} · ${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+}
+
+genClockDecorations();
+setInterval(updateClock, 50);
+updateClock();
+
+// TIMER
+const CIRC = 2 * Math.PI * 84;
+let timerInterval=null, timerRemaining=0, timerTotal=0, timerRunning=false;
+
+function timerGetSecs() {
+  return (parseInt(document.getElementById('t-hours').value)||0)*3600
+       + (parseInt(document.getElementById('t-mins').value)||0)*60
+       + (parseInt(document.getElementById('t-secs').value)||0);
+}
+
+function timerFmt(s) {
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  const p=n=>String(n).padStart(2,'0');
+  return h>0 ? `${p(h)}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}`;
+}
+
+function timerUpdateRing() {
+  const frac = timerTotal>0 ? timerRemaining/timerTotal : 1;
+  document.getElementById('timer-ring').style.strokeDashoffset = CIRC*(1-frac);
+}
+
+function timerStartStop() {
+  if (!timerRunning) {
+    if (timerRemaining===0) {
+      timerTotal = timerGetSecs();
+      timerRemaining = timerTotal;
+      if (!timerTotal) return;
+    }
+    document.getElementById('timer-inputs').classList.add('hidden');
+    timerRunning = true;
+    document.getElementById('timer-start-btn').textContent = '⏸ Pause';
+    document.getElementById('tab-timer').classList.remove('flash');
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      document.getElementById('timer-display').textContent = timerFmt(timerRemaining);
+      timerUpdateRing();
+      if (timerRemaining<=0) {
+        clearInterval(timerInterval); timerRunning=false;
+        document.getElementById('timer-start-btn').textContent = '▶ Start';
+        document.getElementById('tab-timer').classList.add('flash');
+      }
+    }, 1000);
+  } else {
+    clearInterval(timerInterval); timerRunning=false;
+    document.getElementById('timer-start-btn').textContent = '▶ Resume';
+  }
+}
+
+function timerReset() {
+  clearInterval(timerInterval); timerRunning=false; timerRemaining=0; timerTotal=0;
+  document.getElementById('timer-start-btn').textContent = '▶ Start';
+  document.getElementById('timer-display').textContent = '00:00';
+  document.getElementById('timer-ring').style.strokeDashoffset = 0;
+  document.getElementById('timer-inputs').classList.remove('hidden');
+  document.getElementById('tab-timer').classList.remove('flash');
+}
+
+// STOPWATCH
+let swRunning=false, swStartTime=0, swElapsed=0, swInterval=null, swLaps=[], swLastLap=0;
+
+function swFmt(ms, showMs=false) {
+  const s=Math.floor(ms/1000), m=Math.floor(s/60), sec=s%60;
+  if (showMs) return `.${String(Math.floor((ms%1000)/10)).padStart(2,'0')}`;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function swUpdateRing(ms) {
+  const frac = (ms%60000)/60000;
+  document.getElementById('sw-ring').style.strokeDashoffset = CIRC*(1-frac);
+}
+
+function swStartStop() {
+  if (!swRunning) {
+    swStartTime=Date.now()-swElapsed; swRunning=true;
+    document.getElementById('sw-start-btn').textContent='⏸ Pause';
+    document.getElementById('sw-lap-btn').disabled=false;
+    swInterval=setInterval(()=>{
+      swElapsed=Date.now()-swStartTime;
+      document.getElementById('sw-display').textContent=swFmt(swElapsed);
+      document.getElementById('sw-ms').textContent=swFmt(swElapsed,true);
+      swUpdateRing(swElapsed);
+    },30);
+  } else {
+    clearInterval(swInterval); swRunning=false;
+    document.getElementById('sw-start-btn').textContent='▶ Resume';
+  }
+}
+
+function swLap() {
+  if (!swRunning) return;
+  const split=swElapsed-swLastLap; swLastLap=swElapsed;
+  swLaps.unshift({num:swLaps.length+1, total:swElapsed, split});
+  renderLaps();
+}
+
+function renderLaps() {
+  const list=document.getElementById('laps-list');
+  list.innerHTML='';
+  swLaps.forEach(lap=>{
+    const d=document.createElement('div');
+    d.className='lap-item';
+    d.innerHTML=`<span class="lap-num">✨ LAP ${String(lap.num).padStart(2,'0')}</span><span class="lap-time">${swFmt(lap.total)}</span><span class="lap-split">+${swFmt(lap.split)}</span>`;
+    list.appendChild(d);
+  });
+}
+
+function swReset() {
+  clearInterval(swInterval); swRunning=false; swElapsed=0; swLastLap=0; swLaps=[];
+  document.getElementById('sw-start-btn').textContent='▶ Start';
+  document.getElementById('sw-lap-btn').disabled=true;
+  document.getElementById('sw-display').textContent='00:00';
+  document.getElementById('sw-ms').textContent='.00';
+  document.getElementById('sw-ring').style.strokeDashoffset=CIRC;
+  renderLaps();
+}
+</script>
+</body>
+</html>
